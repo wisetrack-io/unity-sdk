@@ -21,6 +21,7 @@ public class FormController : MonoBehaviour, IWiseTrackLogger
     public TMP_InputField defaultTrackerInput;
     public TMP_InputField storeNameInput;
     public TMP_Dropdown logLevelField;
+    public TMP_Dropdown environmentField;
     public TMP_InputField eventNameInput;
     public TMP_InputField eventParamsInput;
     public TMP_Dropdown eventTypeField;
@@ -183,11 +184,14 @@ public class FormController : MonoBehaviour, IWiseTrackLogger
             string levelText = logLevelField.options[logLevelField.value].text;
             WTLogLevel selectedLogLevel = (WTLogLevel)System.Enum.Parse(typeof(WTLogLevel), levelText);
 
+            string envText = environmentField.options[environmentField.value].text;
+            WTUserEnvironment selectedEnv = (WTUserEnvironment)System.Enum.Parse(typeof(WTUserEnvironment), envText);
+
             WTInitialConfig config = new WTInitialConfig
             {
                 AppToken = appToken,
                 ClientSecret = clientSecret,
-                UserEnvironment = WTUserEnvironment.Production,
+                UserEnvironment = selectedEnv,
                 AndroidStore = string.IsNullOrEmpty(storeName) ? WTAndroidStore.Other : WTAndroidStore.FromString(storeName),
                 IOSStore = string.IsNullOrEmpty(storeName) ? WTIOSStore.Other : WTIOSStore.FromString(storeName),
                 DefaultTracker = string.IsNullOrEmpty(defaultTracker) ? null : defaultTracker,

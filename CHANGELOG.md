@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.1.0]
+
+### Changed
+
+- Updated the WiseTrack Android SDK to `3.2.0`. Sandbox and Production keep separate SDK state and process only the queued requests for the selected environment.
+- The environment is selected by `WTInitialConfig.UserEnvironment` at startup. Restart the app to change environments.
+
 ## [3.0.0]
 
 ### Breaking

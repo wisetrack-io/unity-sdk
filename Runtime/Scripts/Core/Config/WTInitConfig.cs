@@ -6,7 +6,7 @@ public class WTInitialConfig
 {
     public string AppToken;
     public string ClientSecret;
-    public WTUserEnvironment UserEnvironment = WTUserEnvironment.Sandbox;
+    public WTUserEnvironment UserEnvironment = WTUserEnvironment.Production;
     public WTAndroidStore AndroidStore = WTAndroidStore.Other;
     public WTIOSStore IOSStore = WTIOSStore.Other;
     public int TrackingWaitingTime = 0;

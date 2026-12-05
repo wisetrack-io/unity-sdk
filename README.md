@@ -85,7 +85,7 @@ https://github.com/googlesamples/unity-jar-resolver.git?path=upm
   ```
   https://github.com/wisetrack-io/unity-sdk.git
   ```
-  To pin a version, append the tag, e.g. `https://github.com/wisetrack-io/unity-sdk.git#v2.3.0`.
+  To pin a version, append the tag, e.g. `https://github.com/wisetrack-io/unity-sdk.git#v3.1.0`.
 
 **Option 2: `.unitypackage`**
 
@@ -183,7 +183,7 @@ them (`Assets/Editor/WiseTrackToolsDependencies.xml`):
 ```xml
 <dependencies>
   <androidPackages>
-    <androidPackage spec="io.wisetrack.sdk:core-tools:3.1.0" />
+    <androidPackage spec="io.wisetrack.sdk:core-tools:3.2.0" />
   </androidPackages>
 </dependencies>
 ```
@@ -228,6 +228,14 @@ public class GameInitializer : MonoBehaviour
 **Notes**:
 - Replace `"your-app-token"` and `"your-client-secret"` with the credentials provided by the WiseTrack dashboard. Both are required: if either is missing, `Initialize()` logs an error and the SDK is not started.
 - Call the WiseTrack API from the Unity main thread (for example, use `ContinueWithOnMainThread` in Firebase callbacks).
+
+### Sandbox and Production
+
+Starting with Unity SDK 3.1.0, the Android SDK keeps Sandbox and Production state separate
+and sends queued requests only for the selected environment. Set `UserEnvironment` to
+`WTUserEnvironment.Sandbox` for test builds and explicitly set
+`WTUserEnvironment.Production` for release builds. Select the environment before the first
+`WiseTrack.Initialize()` call and restart the app to change it.
 
 ## Basic Usage
 
@@ -325,7 +333,7 @@ var Params = new Dictionary<string, WTParamValue>
 WTEvent defaultEvent = WTEvent.DefaultEvent("default-event", Params);
 WiseTrack.TrackEvent(defaultEvent);
 
-// Log a revenue event (Ethereum is WTRevenueCurrency.ETH since 3.0.0)
+// Log a revenue event
 WTEvent revenueEvent = WTEvent.RevenueEvent("revenue-event", WTRevenueCurrency.IRR, 120000, Params);
 WiseTrack.TrackEvent(revenueEvent);
 ```
