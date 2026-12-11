@@ -183,7 +183,7 @@ them (`Assets/Editor/WiseTrackToolsDependencies.xml`):
 ```xml
 <dependencies>
   <androidPackages>
-    <androidPackage spec="io.wisetrack.sdk:core-tools:3.2.0" />
+    <androidPackage spec="io.wisetrack.sdk:core-tools:3.2.1" />
   </androidPackages>
 </dependencies>
 ```

@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.1.1]
+
+### Changed
+
+- Updated the WiseTrack Android SDK to `3.2.1`. Improved event timestamp accuracy and session tracking when device clocks change or requests are delayed
+
 ## [3.1.0]
 
 ### Changed
